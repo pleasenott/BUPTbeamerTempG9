@@ -1,0 +1,23 @@
+\setbeamertemplate{frametitle}{
+    \nointerlineskip
+    % 高度按 2.08/2.56 比例缩小：1.21 * 0.8125 ≈ 0.98cm
+    \begin{beamercolorbox}[wd=\paperwidth,ht=0.98cm]{} 
+        \begin{tikzpicture}[remember picture, overlay]
+            % 1. 背景色
+            \fill[BUPTBlue] (current page.north west) rectangle ([yshift=-0.98cm]current page.north east);
+            
+            % 2. 放置校徽：保持不变
+            \node[anchor=west] (logo) at ([xshift=0.20cm, yshift=-0.49cm]current page.north west) {
+                \includegraphics[height=0.69cm, keepaspectratio]{bupt-header.png}
+            };
+            
+            % 3. 放置标题（绝对居中版）
+            % 定位到页面正上方中点(current page.north)，设置align=center让文本居中
+            % 限制宽度为 0.7\paperwidth，确保哪怕标题很长，也会自动换行而不会撞到左边校徽
+            \node[anchor=center, align=center, text width=0.7\paperwidth] 
+                at ([yshift=-0.49cm]current page.north) {
+                \color{white}\large \textbf{\insertframetitle}
+            };
+        \end{tikzpicture}
+    \end{beamercolorbox}
+}

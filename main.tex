@@ -1,0 +1,108 @@
+\documentclass[aspectratio=169]{beamer} % 8pt为Beamer全局最小字号
+
+\usepackage[UTF8]{ctex}
+\usepackage{booktabs}  % 必选：制作专业三线表
+\usepackage{colortbl}  % 必选：给表格行上色
+\usepackage{hyperref}  % 用于超链接显示
+\usepackage{xcolor}
+
+% --- 新增：解决 BUPT 模板底层的绘图依赖 ---
+\usepackage{tikz}
+\usepackage{graphicx}
+% -----------------------------------------
+
+\usetheme{BUPT}
+
+\title{236实验室风格的PPT}
+\author{李岩}
+\institute{236实验室}
+\date{\today}
+
+\begin{document}
+
+% 封面页
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ---------------------------------------------------
+% 第一页：整体制作流程
+% ---------------------------------------------------
+\begin{frame}{基本制作流程}
+    \scriptsize % 设置较小字号
+    本 PPT 的制作基本流程分为简单高效的三个步骤：
+    
+    \vspace{0.5cm}
+    \begin{enumerate}
+        \item \textbf{AI 生成代码}：将内容与排版要求作为提示词（Prompt）喂给 AI，生成 Beamer LaTeX 代码。
+        \vspace{0.2cm}
+        \item \textbf{在线编译排版}：将生成的代码复制到 Overleaf 中编译成高质量的 PDF 文稿。
+        \vspace{0.2cm}
+        \item \textbf{格式转换提取}：使用 iLovePDF 将 PDF 转换为可编辑的 PPT 格式，以便进行最终的微调或汇报。
+    \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------
+% 第二页：用到的网站与工具推荐
+% ---------------------------------------------------
+\begin{frame}{核心网站与工具推荐}
+    \scriptsize
+    \begin{itemize}
+        \item \textbf{1. Overleaf (在线LaTeX编辑器)}：\url{https://www.overleaf.com}
+        \begin{itemize}
+            \item \textcolor{red}{\textbf{注意}}：务必在项目设置中将编译器设为 \textbf{XeLaTeX}，否则不兼容中文。
+        \end{itemize}
+        \vspace{0.3cm}
+        
+        \item \textbf{2. iLovePDF (格式转换利器)}：\url{https://www.ilovepdf.com/}
+        \begin{itemize}
+            \item \textbf{用途}：用来把编译好的 PDF 完美转换成可编辑的 PPT（PowerPoint）文件。
+        \end{itemize}
+        \vspace{0.3cm}
+        
+        \item \textbf{3. Google AI Studio (推荐大语言模型)}：\url{https://aistudio.google.com/}
+        \begin{itemize}
+            \item \textbf{推荐模型}：选择 \textbf{Gemini 3.1 pro}。
+            \item \textbf{优势}：非常喜欢输出长文本，生成复杂表格和代码时“不偷懒”，完整度极高。
+        \end{itemize}
+        \vspace{0.3cm}
+        
+        \item \textbf{4. BUPT Beamer 模板}：\url{https://github.com/pleasenott/BUPTbeamerTempG9}
+        \begin{itemize}
+            \item \textbf{用途}：作为基座模板，排版比较符合我们实验室组会的风格。
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------
+% 第三页：AI提示词参考
+% ---------------------------------------------------
+\begin{frame}[fragile]{高效 AI 提示词（Prompt）参考}
+    \tiny % 最小的一号字体
+    \begin{block}{发送给 AI 的提示词示例}
+    我需要完成一次组会的汇报，请使用beamer帮我生成一个ppt,注意字体设置小一点成最小的一号，每组实验的最优值用一种颜色标记出来。\\
+    保留完整的表格数据，不要省略。\\
+    将实验结论显式地和对应的数据行对应起来 。并放到对应的页中，在数据对应的页中加上对数据表头的解释，使得看起来更清楚。\\
+    示例如下：\\
+    \{ \\
+    \textbackslash documentclass[aspectratio=169]\{beamer\}\\
+    \textbackslash usepackage\{pgfpages\}\\
+    \textbackslash pgfpagesuselayout\{resize to\}[physical paper width=33.867cm, physical paper height=19.05cm]\\
+    \textbackslash usepackage[UTF8]\{ctex\}\\
+    \textbackslash usepackage\{booktabs\}  \% 必选：制作专业三线表\\
+    \textbackslash usepackage\{colortbl\}  \% 必选：给表格行上色\\
+    \\
+    \textbackslash usetheme\{BUPT\}\\
+    \\
+    \textbackslash author\{李岩\}\\
+    \textbackslash institute\{236实验室\}\\
+    \} \\
+    内容如下\{这里填里面的内容\}
+    \end{block}
+    
+    \vspace{0.3cm}
+    \textit{注：使用这套提示词，AI 会自动将数据放入您指定的 BUPT 模板结构中，并做好数据高亮与表头解释。}
+\end{frame}
+
+
+\end{document}
